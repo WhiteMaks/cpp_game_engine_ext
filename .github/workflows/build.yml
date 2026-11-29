@@ -143,16 +143,6 @@ jobs:
             preset: macos-release
             config: Release
 
-          - os: ubuntu-latest
-            preset: web-debug
-            config: Debug
-            emscripten: true
-
-          - os: ubuntu-latest
-            preset: web-release
-            config: Release
-            emscripten: true
-
     runs-on: ${{ matrix.os }}
 
     steps:
