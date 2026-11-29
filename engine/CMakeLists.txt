@@ -131,6 +131,20 @@ if(ENGINE_WINDOW_BACKEND STREQUAL "SDL3")
 	target_link_libraries(${ENGINE_PROJECT_NAME} PRIVATE
 			SDL3::SDL3
 	)
+elseif(ENGINE_WINDOW_BACKEND STREQUAL "GLFW")
+	set(GLFW_BUILD_DOCS OFF CACHE BOOL "" FORCE)
+	set(GLFW_BUILD_TESTS OFF CACHE BOOL "" FORCE)
+	set(GLFW_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
+	set(GLFW_INSTALL OFF CACHE BOOL "" FORCE)
+
+	add_subdirectory(
+			${CMAKE_CURRENT_SOURCE_DIR}/../.vendor/glfw
+			${CMAKE_CURRENT_SOURCE_DIR}/../vendor/glfw
+	)
+
+	target_link_libraries(${ENGINE_PROJECT_NAME} PRIVATE
+			glfw
+	)
 endif()
 
 target_include_directories(${ENGINE_PROJECT_NAME} PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/includes)
