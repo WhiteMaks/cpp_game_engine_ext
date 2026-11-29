@@ -13,7 +13,7 @@ namespace engine {
 #ifdef ENGINE_WINDOW_BACKEND_SDL3
 		return std::make_unique<platform::Sdl3Window>(desc);
 #else
-		return std::make_unique<Window>(desc);
+#error NOT IMPLEMENTED WINDOW PLATFORM
 #endif
 	}
 }

@@ -4,3 +4,6 @@
 [submodule ".vendor/sdl3"]
 	path = .vendor/sdl3
 	url = https://github.com/libsdl-org/SDL.git
+[submodule ".vendor/glfw"]
+	path = .vendor/glfw
+	url = https://github.com/glfw/glfw.git
