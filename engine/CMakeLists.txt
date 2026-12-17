@@ -1,6 +1,6 @@
 set(ENGINE_PROJECT_NAME engine)
 
-set(ENGINE_WINDOW_BACKEND "SDL3" CACHE STRING
+set(ENGINE_WINDOW_BACKEND "GLFW" CACHE STRING
 		"Window backend (SDL3, GLFW, NATIVE)"
 )
 
@@ -93,6 +93,13 @@ if(ENGINE_WINDOW_BACKEND STREQUAL "SDL3")
 	)
 	list(APPEND ENGINE_PRIVATE_PLATFORM_SOURCES
 			src/platform/sdl3/Sdl3Window.cpp
+	)
+elseif(ENGINE_WINDOW_BACKEND STREQUAL "GLFW")
+	list(APPEND ENGINE_PRIVATE_PLATFORM_INCLUDES
+			src/platform/glfw/GlfwWindow.h
+	)
+	list(APPEND ENGINE_PRIVATE_PLATFORM_SOURCES
+			src/platform/glfw/GlfwWindow.cpp
 	)
 endif()
 

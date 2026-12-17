@@ -36,7 +36,7 @@ namespace input {
 	}
 
 	void InputSystem::onEvent(const event::MouseMovedEvent &event) {
-		_mouse.onMoved(event.x, event.y, event.deltaX, event.deltaY);
+		_mouse.onMoved(event.x, event.y);
 	}
 
 	bool InputSystem::isActionDown(const std::string &name) {

@@ -39,16 +39,20 @@ namespace input {
 
 		std::array<ButtonState, ButtonCount> _buttonStates = {};
 
+		MousePosition _prevPosition = {};
+
 		MousePosition _position = {};
 		MousePosition _delta = {};
 		MousePosition _scroll = {};
+
+		bool _initialized = false;
 
 	public:
 		void beginFrame();
 
 		void endFrame();
 
-		void onMoved(float x, float y, float deltaX, float deltaY);
+		void onMoved(float x, float y);
 
 		void onScrolled(float x, float y);
 
@@ -63,6 +67,10 @@ namespace input {
 		[[nodiscard]] bool wasButtonPressed(MouseButton button) const;
 
 		[[nodiscard]] bool wasButtonReleased(MouseButton button) const;
+
+		[[nodiscard]] MousePosition getPosition() const;
+
+		[[nodiscard]] MousePosition getDelta() const;
 
 	private:
 		[[nodiscard]] static constexpr std::size_t index(MouseButton button);

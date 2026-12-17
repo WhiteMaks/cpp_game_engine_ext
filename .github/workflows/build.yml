@@ -164,6 +164,7 @@ jobs:
             pkg-config \
             libwayland-dev \
             libxkbcommon-dev \
+            libxinerama-dev \
             xorg-dev
 
       - name: Setup Ninja
