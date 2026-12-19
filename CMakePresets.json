@@ -9,7 +9,8 @@
       "installDir": "${sourceDir}/install/linux-debug",
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Debug",
-        "ENGINE_WINDOW_BACKEND": "SDL3"
+        "ENGINE_APPLICATION": "DESKTOP",
+        "ENGINE_PLATFORM": "LINUX"
       }
     },
     {
@@ -20,7 +21,8 @@
       "installDir": "${sourceDir}/install/linux-release",
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Release",
-        "ENGINE_WINDOW_BACKEND": "SDL3"
+        "ENGINE_APPLICATION": "DESKTOP",
+        "ENGINE_PLATFORM": "LINUX"
       }
     },
     {
@@ -31,7 +33,8 @@
       "installDir": "${sourceDir}/install/macos-debug",
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Debug",
-        "ENGINE_WINDOW_BACKEND": "SDL3"
+        "ENGINE_APPLICATION": "DESKTOP",
+        "ENGINE_PLATFORM": "MACOS"
       }
     },
     {
@@ -42,7 +45,8 @@
       "installDir": "${sourceDir}/install/macos-release",
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Release",
-        "ENGINE_WINDOW_BACKEND": "SDL3"
+        "ENGINE_APPLICATION": "DESKTOP",
+        "ENGINE_PLATFORM": "MACOS"
       }
     },
     {
@@ -56,7 +60,8 @@
       "binaryDir": "${sourceDir}/build/windows-debug",
       "installDir": "${sourceDir}/install/windows-debug",
       "cacheVariables": {
-        "ENGINE_WINDOW_BACKEND": "SDL3"
+        "ENGINE_APPLICATION": "DESKTOP",
+        "ENGINE_PLATFORM": "WINDOWS"
       }
     },
     {
@@ -70,7 +75,8 @@
       "binaryDir": "${sourceDir}/build/windows-release",
       "installDir": "${sourceDir}/install/windows-release",
       "cacheVariables": {
-        "ENGINE_WINDOW_BACKEND": "SDL3"
+        "ENGINE_APPLICATION": "DESKTOP",
+        "ENGINE_PLATFORM": "WINDOWS"
       }
     },
     {
@@ -81,8 +87,9 @@
       "installDir": "${sourceDir}/install/web-debug",
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Debug",
-        "CMAKE_TOOLCHAIN_FILE": "${sourceDir}/.tools/emsdk/upstream/emscripten/cmake/Modules/Platform/Emscripten.cmake",
-        "ENGINE_WINDOW_BACKEND": "SDL3"
+        "ENGINE_APPLICATION": "WEB",
+        "ENGINE_PLATFORM": "BROWSER",
+        "CMAKE_TOOLCHAIN_FILE": "${sourceDir}/.tools/emsdk/upstream/emscripten/cmake/Modules/Platform/Emscripten.cmake"
       }
     },
     {
@@ -93,8 +100,9 @@
       "installDir": "${sourceDir}/install/web-release",
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Release",
-        "CMAKE_TOOLCHAIN_FILE": "${sourceDir}/.tools/emsdk/upstream/emscripten/cmake/Modules/Platform/Emscripten.cmake",
-        "ENGINE_WINDOW_BACKEND": "SDL3"
+        "ENGINE_APPLICATION": "WEB",
+        "ENGINE_PLATFORM": "BROWSER",
+        "CMAKE_TOOLCHAIN_FILE": "${sourceDir}/.tools/emsdk/upstream/emscripten/cmake/Modules/Platform/Emscripten.cmake"
       }
     }
   ],

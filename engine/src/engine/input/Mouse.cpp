@@ -23,15 +23,25 @@ namespace input {
 		_scroll = {};
 	}
 
-	void Mouse::onMoved(const float x, const float y, const float deltaX, const float deltaY) {
+	void Mouse::onMoved(const float x, const float y) {
+		if (!_initialized) {
+			_prevPosition = {
+				.x = x,
+				.y = y
+			};
+
+			_initialized = true;
+			return;
+		}
+
 		_position = {
 			.x = x,
 			.y = y
 		};
 
 		_delta = {
-			.x = deltaX,
-			.y = deltaY
+			.x = _delta.x + (x - _prevPosition.x),
+			.y = _delta.y + (y - _prevPosition.y)
 		};
 	}
 
@@ -73,6 +83,14 @@ namespace input {
 
 	bool Mouse::wasButtonReleased(const MouseButton button) const {
 		return isValid(button) && _buttonStates[index(button)].wasReleased();
+	}
+
+	MousePosition Mouse::getPosition() const {
+		return _position;
+	}
+
+	MousePosition Mouse::getDelta() const {
+		return _delta;
 	}
 
 	constexpr std::size_t Mouse::index(MouseButton button) {

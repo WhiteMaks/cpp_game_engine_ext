@@ -11,6 +11,10 @@ namespace platform {
 	}
 
 	void Sdl3Window::init() {
+#ifdef ENGINE_PLATFORM_LINUX
+		SDL_SetHint(SDL_HINT_VIDEO_DRIVER, "x11");
+#endif
+
 		if (!SDL_Init(SDL_INIT_VIDEO)) {
 			throw std::runtime_error(SDL_GetError());
 		}
@@ -81,9 +85,7 @@ namespace platform {
 				case SDL_EVENT_MOUSE_MOTION:
 					_eventCallback(event::MouseMovedEvent{
 						.x = event.motion.x,
-						.y = event.motion.y,
-						.deltaX = event.motion.xrel,
-						.deltaY = event.motion.yrel,
+						.y = event.motion.y
 					});
 					break;
 
