@@ -4,13 +4,13 @@
 
 #include <engine/ApplicationHostFactory.h>
 
-#if defined(__EMSCRIPTEN__)
+#ifdef ENGINE_APPLICATION_WEB
 #include <platform/web/WebApplicationHost.h>
-#elif defined(__ANDROID__)
+#elif ENGINE_APPLICATION_ANDROID
 #include <platform/android/AndroidApplicationHost.h>
-#elif defined(__APPLE__) && TARGET_OS_IPHONE
+#elif ENGINE_APPLICATION_IOS
 #include <platform/ios/IOSApplicationHost.h>
-#elif defined(_WIN32) || defined(__linux__) || (defined(__APPLE__) && TARGET_OS_OSX)
+#elif ENGINE_APPLICATION_DESKTOP
 #include <platform/desktop/DesktopApplicationHost.h>
 #else
 #error "Unsupported platform"

@@ -26,7 +26,9 @@ namespace {
 				input::MouseButton::Left
 			);
 
-			actionMap.setActiveContext("Gameplay");
+			if (!actionMap.setActiveContext("Gameplay")) {
+				throw std::runtime_error("Active context not set");
+			}
 		}
 
 		void onUpdate() override {
@@ -63,7 +65,7 @@ int main() {
 
 	SandboxApplication application(engine::WindowFactory::create(window_desc));
 
-	auto application_host =
+	const auto application_host =
 		engine::ApplicationHostFactory::create(application);
 
 	application_host->run();

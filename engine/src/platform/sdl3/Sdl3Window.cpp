@@ -11,6 +11,10 @@ namespace platform {
 	}
 
 	void Sdl3Window::init() {
+#ifdef ENGINE_PLATFORM_LINUX
+		SDL_SetHint(SDL_HINT_VIDEO_DRIVER, "x11");
+#endif
+
 		if (!SDL_Init(SDL_INIT_VIDEO)) {
 			throw std::runtime_error(SDL_GetError());
 		}

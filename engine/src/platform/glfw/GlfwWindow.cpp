@@ -12,6 +12,10 @@ namespace platform {
 	}
 
 	void GlfwWindow::init() {
+#ifdef ENGINE_PLATFORM_LINUX
+		glfwInitHint(GLFW_PLATFORM, GLFW_PLATFORM_X11);
+#endif
+
 		if (!glfwInit()) {
 			throw std::runtime_error(getGlfwError());
 		}
@@ -30,8 +34,13 @@ namespace platform {
 		}
 
 		glfwSetWindowUserPointer(_window, this);
-		glfwSetKeyCallback(_window, keyboardCallback);
+		glfwSetKeyCallback(_window, keyboardButtonCallback);
 		glfwSetCursorPosCallback(_window, mousePositionCallback);
+		glfwSetMouseButtonCallback(_window, mouseButtonCallback);
+		glfwSetScrollCallback(_window, mouseScrollCallback);
+		glfwSetWindowCloseCallback(_window, windowCloseCallback);
+		glfwSetWindowSizeCallback(_window, windowSizeCallback);
+		glfwSetFramebufferSizeCallback(_window, windowFrameBufferSizeCallback);
 	}
 
 	void GlfwWindow::input() {
@@ -53,7 +62,58 @@ namespace platform {
 		return description;
 	}
 
-	void GlfwWindow::keyboardCallback(GLFWwindow *window, int key, int scancode, int action, int mods) {
+	void GlfwWindow::windowCloseCallback(GLFWwindow *window) {
+		const auto* self = static_cast<GlfwWindow*>(glfwGetWindowUserPointer(window));
+
+		if (!self) {
+			return;
+		}
+
+		self->_eventCallback(event::WindowClosedEvent{});
+	}
+
+	void GlfwWindow::windowSizeCallback(GLFWwindow *window, int width, int height) {
+		const auto* self = static_cast<GlfwWindow*>(glfwGetWindowUserPointer(window));
+
+		if (!self) {
+			return;
+		}
+
+		self->_eventCallback(event::WindowResizedEvent {
+			.width = static_cast<std::uint32_t>(width),
+			.height = static_cast<std::uint32_t>(height)
+		});
+	}
+
+	void GlfwWindow::windowFrameBufferSizeCallback(GLFWwindow *window, int width, int height) {
+		const auto* self = static_cast<GlfwWindow*>(glfwGetWindowUserPointer(window));
+
+		if (!self) {
+			return;
+		}
+
+		self->_eventCallback(event::WindowFramebufferResizedEvent {
+			.width = static_cast<std::uint32_t>(width),
+			.height = static_cast<std::uint32_t>(height)
+		});
+	}
+
+	void GlfwWindow::windowFocusCallback(GLFWwindow *window, int focused) {
+		const auto* self = static_cast<GlfwWindow*>(glfwGetWindowUserPointer(window));
+
+		if (!self) {
+			return;
+		}
+
+		if (!focused) {
+			self->_eventCallback(event::WindowUnfocusedEvent{});
+			return;
+		}
+
+		self->_eventCallback(event::WindowFocusedEvent{});
+	}
+
+	void GlfwWindow::keyboardButtonCallback(GLFWwindow *window, int key, int scancode, int action, int mods) {
 		const auto* self = static_cast<GlfwWindow*>(glfwGetWindowUserPointer(window));
 
 		if (!self) {
@@ -88,6 +148,43 @@ namespace platform {
 		self->_eventCallback(event::MouseMovedEvent{
 			.x = static_cast<float>(xpos),
 			.y = static_cast<float>(ypos)
+		});
+	}
+
+	void GlfwWindow::mouseButtonCallback(GLFWwindow *window, int button, int action, int mods) {
+		const auto* self = static_cast<GlfwWindow*>(glfwGetWindowUserPointer(window));
+
+		if (!self) {
+			return;
+		}
+
+		switch (action) {
+			case GLFW_PRESS:
+				self->_eventCallback(event::MouseButtonPressedEvent {
+					.button = toEngineMouse(button)
+				});
+				break;
+			case GLFW_RELEASE:
+				self->_eventCallback(event::MouseButtonReleasedEvent {
+					.button = toEngineMouse(button)
+				});
+				break;
+
+			default:
+				break;
+		}
+	}
+
+	void GlfwWindow::mouseScrollCallback(GLFWwindow *window, double xoffset, double yoffset) {
+		const auto* self = static_cast<GlfwWindow*>(glfwGetWindowUserPointer(window));
+
+		if (!self) {
+			return;
+		}
+
+		self->_eventCallback(event::MouseScrolledEvent {
+			.xOffset = static_cast<float>(xoffset),
+			.yOffset = static_cast<float>(yoffset)
 		});
 	}
 
@@ -222,6 +319,22 @@ namespace platform {
 
 			default:
 				return input::KeyboardButton::Unknown;
+		}
+	}
+
+	input::MouseButton GlfwWindow::toEngineMouse(int key) {
+		switch (key) {
+			case GLFW_MOUSE_BUTTON_LEFT: return input::MouseButton::Left;
+			case GLFW_MOUSE_BUTTON_RIGHT: return input::MouseButton::Right;
+			case GLFW_MOUSE_BUTTON_MIDDLE: return input::MouseButton::Middle;
+			case GLFW_MOUSE_BUTTON_4: return input::MouseButton::Button4;
+			case GLFW_MOUSE_BUTTON_5: return input::MouseButton::Button5;
+			case GLFW_MOUSE_BUTTON_6: return input::MouseButton::Button6;
+			case GLFW_MOUSE_BUTTON_7: return input::MouseButton::Button7;
+			case GLFW_MOUSE_BUTTON_8: return input::MouseButton::Button8;
+
+			default:
+				return input::MouseButton::Unknown;
 		}
 	}
 }

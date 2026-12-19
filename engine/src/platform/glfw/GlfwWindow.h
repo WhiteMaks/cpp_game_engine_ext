@@ -31,11 +31,25 @@ namespace platform {
 	private:
 		static const char* getGlfwError();
 
-		static void keyboardCallback(GLFWwindow* window, int key, int scancode, int action, int mods);
+		static void windowCloseCallback(GLFWwindow *window);
+
+		static void windowSizeCallback(GLFWwindow *window, int width, int height);
+
+		static void windowFrameBufferSizeCallback(GLFWwindow *window, int width, int height);
+
+		static void windowFocusCallback(GLFWwindow *window, int focused);
+
+		static void keyboardButtonCallback(GLFWwindow* window, int key, int scancode, int action, int mods);
 
 		static void mousePositionCallback(GLFWwindow* window, double xpos, double ypos);
 
+		static void mouseButtonCallback(GLFWwindow* window, int button, int action, int mods);
+
+		static void mouseScrollCallback(GLFWwindow* window, double xoffset, double yoffset);
+
 		static input::KeyboardButton toEngineKeyboard(int key);
+
+		static input::MouseButton toEngineMouse(int key);
 
 		// static input::MouseButton toEngineMouse(std::uint8_t button);
 	};
