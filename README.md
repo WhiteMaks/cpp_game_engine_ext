@@ -5,6 +5,7 @@
 ## Содержание
 
 - [Структура репозитория](#структура-репозитория)
+- [Внешние зависимости (git submodule)](#внешние-зависимости-git-submodule)
 - [Слои архитектуры](#слои-архитектуры)
 - [Кто с кем взаимодействует](#кто-с-кем-взаимодействует)
 - [Главный цикл кадра](#главный-цикл-кадра)
@@ -12,11 +13,7 @@
 - [Система ввода](#система-ввода)
 - [Конфигурация сборки (CMake)](#конфигурация-сборки-cmake)
 - [Пространства имён](#пространства-имён)
-- [Что уже реализовано](#что-уже-реализовано)
-- [Что запланировано / не готово](#что-запланировано--не-готово)
 - [Сборка и запуск](#сборка-и-запуск)
-- [Как написать своё приложение](#как-написать-своё-приложение)
-- [Решения, которые стоит помнить](#решения-которые-стоит-помнить)
 
 ---
 
@@ -46,7 +43,8 @@ cpp_game_engine_ext/
 ├── sandbox/                # пример исполняемого файла
 │   ├── CMakeLists.txt
 │   └── main.cpp
-├── .vendor/                # GLFW, SDL3 (git submodule / vendored)
+├── .vendor/                # GLFW, SDL3 (git submodule)
+├── .tools/emsdk            # Emscripten SDK (git submodule, только для Web-сборки)
 └── build/                  # out-of-source сборки (CLion и т.д.)
 ```
 
@@ -58,6 +56,68 @@ cpp_game_engine_ext/
 | `engine`  | GLFW **или** SDL3 (compile-time)   |
 
 Игра/тест **не** линкуется с GLFW/SDL напрямую — только через `engine`.
+
+---
+
+## Внешние зависимости (git submodule)
+
+Сторонние библиотеки лежат в репозитории как **git submodule** (см. [`.gitmodules`](.gitmodules)). Системный пакетный менеджер для них не используем.
+
+После клона или pull с новыми submodule:
+
+```bash
+git submodule update --init --recursive
+```
+
+Клон сразу со всеми зависимостями:
+
+```bash
+git clone --recurse-submodules <url-репозитория>
+```
+
+### Список зависимостей
+
+| Имя | Путь | Репозиторий | Зачем | Как участвует в сборке |
+|-----|------|-------------|-------|-------------------------|
+| **GLFW** | [`.vendor/glfw`](.vendor/glfw) | [glfw/glfw](https://github.com/glfw/glfw) | Окно и ввод с ОС (вариант window backend) | При `ENGINE_WINDOW_BACKEND=GLFW`: `add_subdirectory` в [`engine/CMakeLists.txt`](engine/CMakeLists.txt), линковка `glfw` → `engine` |
+| **SDL 3** | [`.vendor/sdl3`](.vendor/sdl3) | [libsdl-org/SDL](https://github.com/libsdl-org/SDL) | То же через SDL3 (альтернативный window backend) | При `ENGINE_WINDOW_BACKEND=SDL3`: `add_subdirectory`, линковка `SDL3::SDL3` → `engine` |
+| **Emscripten SDK** | [`.tools/emsdk`](.tools/emsdk) | [emscripten-core/emsdk](https://github.com/emscripten-core/emsdk.git) | Компилятор/toolchain для **Web** (`ENGINE_APPLICATION=WEB`) | **Не** линкуется в `engine`. Активация вручную перед cmake: `source .tools/emsdk/emsdk_env.sh` (после `emsdk install` / `activate` внутри каталога emsdk) |
+
+За один проход CMake в `engine` попадает **только один** window backend — GLFW **или** SDL3 (переключатель `ENGINE_WINDOW_BACKEND`).
+
+Игра (`sandbox` и будущие цели) зависит только от `engine`; GLFW/SDL в CMake игры указывать не нужно.
+
+### Зафиксированные ревизии
+
+Конкретный commit каждого submodule — источник правды:
+
+```bash
+git submodule status
+```
+
+Пример вывода (у тебя будут свои хеши после обновлений):
+
+```text
+ d7b4130… .tools/emsdk (6.0.13-1-gd7b4130)
+ 92dcf4c… .vendor/glfw (3.5.1-1-g92dcf4ce)
+ 7a47eb1… .vendor/sdl3 (release-3.4.0-…)
+```
+
+Версию upstream можно дополнительно сверить в дереве submodule: у GLFW — `project(GLFW VERSION …)` в CMake; у SDL — [`SDL_version.h`](.vendor/sdl3/include/SDL3/SDL_version.h).
+
+### Лицензии (кратко)
+
+| Зависимость | Лицензия |
+|-------------|----------|
+| GLFW | zlib/libpng-style ([LICENSE](.vendor/glfw/LICENSE.md)) |
+| SDL 3 | zlib ([LICENSE](.vendor/sdl3/LICENSE.txt)) |
+| emsdk / Emscripten | см. документацию и LICENSE в `.tools/emsdk` |
+
+### Как добавить новую зависимость в список
+
+1. `git submodule add <url> .vendor/<имя>` (toolchain — в `.tools/`, если не линкуется в рантайм).
+2. Подключить в CMake (`add_subdirectory`, `FetchContent` не используем, если политика — только submodule).
+3. Добавить строку в таблицу **Список зависимостей** выше и при необходимости новый `ENGINE_*` cache.
 
 ---
 
