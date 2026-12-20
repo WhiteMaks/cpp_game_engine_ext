@@ -1,0 +1,113 @@
+name: Configure, build, and install engine
+description: CMake preset build for a window and graphics backend pair
+
+inputs:
+  window_backend:
+    description: ENGINE_WINDOW_BACKEND (SDL3 or GLFW)
+    required: true
+  graphics_backend:
+    description: ENGINE_GRAPHICS_BACKEND
+    required: true
+  preset:
+    description: CMake configure preset name
+    required: true
+  config:
+    description: CMake configuration (Debug/Release) for multi-config generators
+    required: true
+  emscripten:
+    description: Whether this is a Web (Emscripten) preset
+    required: false
+    default: 'false'
+
+runs:
+  using: composite
+  steps:
+    - name: Setup CMake
+      uses: jwlawson/actions-setup-cmake@v2
+      with:
+        cmake-version: '4.2.3'
+
+    - name: Install SDL3 dependencies (Linux desktop)
+      if: inputs.window_backend == 'SDL3' && runner.os == 'Linux' && inputs.emscripten != 'true'
+      shell: bash
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y --no-install-recommends \
+          pkg-config \
+          libasound2-dev \
+          libpulse-dev \
+          libaudio-dev \
+          libfribidi-dev \
+          libjack-dev \
+          libsndio-dev \
+          libx11-dev \
+          libxext-dev \
+          libxrandr-dev \
+          libxcursor-dev \
+          libxfixes-dev \
+          libxi-dev \
+          libxss-dev \
+          libxtst-dev \
+          libxkbcommon-dev \
+          libdrm-dev \
+          libgbm-dev \
+          libgl1-mesa-dev \
+          libgles2-mesa-dev \
+          libegl1-mesa-dev \
+          libvulkan-dev \
+          libdbus-1-dev \
+          libibus-1.0-dev \
+          libudev-dev \
+          libthai-dev \
+          libusb-1.0-0-dev
+
+    - name: Install GLFW dependencies (Linux desktop)
+      if: inputs.window_backend == 'GLFW' && runner.os == 'Linux' && inputs.emscripten != 'true'
+      shell: bash
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y --no-install-recommends \
+          pkg-config \
+          libwayland-dev \
+          libxkbcommon-dev \
+          libxinerama-dev \
+          xorg-dev
+
+    - name: Setup Ninja (Web)
+      if: inputs.emscripten == 'true'
+      shell: bash
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y ninja-build
+
+    - name: Install Emscripten SDK
+      if: inputs.emscripten == 'true'
+      shell: bash
+      run: |
+        ./.tools/emsdk/emsdk install latest
+        ./.tools/emsdk/emsdk activate latest
+
+    - name: Configure
+      shell: bash
+      run: |
+        cmake --preset "${{ inputs.preset }}" \
+          -DENGINE_WINDOW_BACKEND="${{ inputs.window_backend }}" \
+          -DENGINE_GRAPHICS_BACKEND="${{ inputs.graphics_backend }}"
+
+    - name: Build
+      shell: bash
+      run: |
+        if [[ "${{ inputs.preset }}" == windows-* ]]; then
+          cmake --build --preset "${{ inputs.preset }}" --parallel --config "${{ inputs.config }}"
+        else
+          cmake --build --preset "${{ inputs.preset }}" --parallel
+        fi
+
+    - name: Install
+      shell: bash
+      run: |
+        if [[ "${{ inputs.preset }}" == windows-* ]]; then
+          cmake --install "build/${{ inputs.preset }}" --config "${{ inputs.config }}"
+        else
+          cmake --install "build/${{ inputs.preset }}"
+        fi

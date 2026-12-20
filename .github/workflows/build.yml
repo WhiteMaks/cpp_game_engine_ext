@@ -4,9 +4,8 @@ on:
   push:
 
 jobs:
-  build-sdl3:
-    name: Build SD3 (${{ matrix.preset }})
-
+  build-sdl3-opengl:
+    name: SDL3 · OpenGL (${{ matrix.preset }})
     strategy:
       fail-fast: false
       matrix:
@@ -35,155 +34,261 @@ jobs:
             preset: macos-release
             config: Release
 
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+      - uses: ./.github/actions/engine-build
+        with:
+          window_backend: SDL3
+          graphics_backend: OPENGL
+          preset: ${{ matrix.preset }}
+          config: ${{ matrix.config }}
+
+  build-glfw-opengl:
+    name: GLFW · OpenGL (${{ matrix.preset }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            preset: linux-debug
+            config: Debug
+
+          - os: ubuntu-latest
+            preset: linux-release
+            config: Release
+
+          - os: windows-latest
+            preset: windows-debug
+            config: Debug
+
+          - os: windows-latest
+            preset: windows-release
+            config: Release
+
+          - os: macos-latest
+            preset: macos-debug
+            config: Debug
+
+          - os: macos-latest
+            preset: macos-release
+            config: Release
+
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+      - uses: ./.github/actions/engine-build
+        with:
+          window_backend: GLFW
+          graphics_backend: OPENGL
+          preset: ${{ matrix.preset }}
+          config: ${{ matrix.config }}
+
+  build-sdl3-vulkan:
+    name: SDL3 · Vulkan (${{ matrix.preset }})
+    needs:
+      - build-sdl3-opengl
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            preset: linux-debug
+            config: Debug
+
+          - os: ubuntu-latest
+            preset: linux-release
+            config: Release
+
+          - os: windows-latest
+            preset: windows-debug
+            config: Debug
+
+          - os: windows-latest
+            preset: windows-release
+            config: Release
+
+          - os: macos-latest
+            preset: macos-debug
+            config: Debug
+
+          - os: macos-latest
+            preset: macos-release
+            config: Release
+
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+      - uses: ./.github/actions/engine-build
+        with:
+          window_backend: SDL3
+          graphics_backend: VULKAN
+          preset: ${{ matrix.preset }}
+          config: ${{ matrix.config }}
+
+  build-glfw-vulkan:
+    name: GLFW · Vulkan (${{ matrix.preset }})
+    needs:
+      - build-glfw-opengl
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            preset: linux-debug
+            config: Debug
+
+          - os: ubuntu-latest
+            preset: linux-release
+            config: Release
+
+          - os: windows-latest
+            preset: windows-debug
+            config: Debug
+
+          - os: windows-latest
+            preset: windows-release
+            config: Release
+
+          - os: macos-latest
+            preset: macos-debug
+            config: Debug
+
+          - os: macos-latest
+            preset: macos-release
+            config: Release
+
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+      - uses: ./.github/actions/engine-build
+        with:
+          window_backend: GLFW
+          graphics_backend: VULKAN
+          preset: ${{ matrix.preset }}
+          config: ${{ matrix.config }}
+
+  build-sdl3-metal:
+    name: SDL3 · Metal (${{ matrix.preset }})
+    needs:
+      - build-sdl3-vulkan
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            preset: linux-debug
+            config: Debug
+
+          - os: ubuntu-latest
+            preset: linux-release
+            config: Release
+
+          - os: windows-latest
+            preset: windows-debug
+            config: Debug
+
+          - os: windows-latest
+            preset: windows-release
+            config: Release
+
+          - os: macos-latest
+            preset: macos-debug
+            config: Debug
+
+          - os: macos-latest
+            preset: macos-release
+            config: Release
+
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+      - uses: ./.github/actions/engine-build
+        with:
+          window_backend: SDL3
+          graphics_backend: METAL
+          preset: ${{ matrix.preset }}
+          config: ${{ matrix.config }}
+
+  build-glfw-metal:
+    name: GLFW · Metal (${{ matrix.preset }})
+    needs:
+      - build-glfw-vulkan
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            preset: linux-debug
+            config: Debug
+
+          - os: ubuntu-latest
+            preset: linux-release
+            config: Release
+
+          - os: windows-latest
+            preset: windows-debug
+            config: Debug
+
+          - os: windows-latest
+            preset: windows-release
+            config: Release
+
+          - os: macos-latest
+            preset: macos-debug
+            config: Debug
+
+          - os: macos-latest
+            preset: macos-release
+            config: Release
+
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+      - uses: ./.github/actions/engine-build
+        with:
+          window_backend: GLFW
+          graphics_backend: METAL
+          preset: ${{ matrix.preset }}
+          config: ${{ matrix.config }}
+
+  build-sdl3-webgl:
+    name: SDL3 · WebGL (${{ matrix.preset }})
+    needs:
+      - build-sdl3-metal
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
           - os: ubuntu-latest
             preset: web-debug
             config: Debug
-            emscripten: true
 
           - os: ubuntu-latest
             preset: web-release
             config: Release
-            emscripten: true
 
     runs-on: ${{ matrix.os }}
-
     steps:
-      - name: Checkout
-        uses: actions/checkout@v7
+      - uses: actions/checkout@v7
         with:
           submodules: recursive
-
-      - name: Setup CMake
-        uses: jwlawson/actions-setup-cmake@v2
+      - uses: ./.github/actions/engine-build
         with:
-          cmake-version: '4.2.3'
-
-      - name: Install SDL3 dependencies
-        if: matrix.os == 'ubuntu-latest' && !matrix.emscripten
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends \
-            pkg-config \
-            libasound2-dev \
-            libpulse-dev \
-            libaudio-dev \
-            libfribidi-dev \
-            libjack-dev \
-            libsndio-dev \
-            libx11-dev \
-            libxext-dev \
-            libxrandr-dev \
-            libxcursor-dev \
-            libxfixes-dev \
-            libxi-dev \
-            libxss-dev \
-            libxtst-dev \
-            libxkbcommon-dev \
-            libdrm-dev \
-            libgbm-dev \
-            libgl1-mesa-dev \
-            libgles2-mesa-dev \
-            libegl1-mesa-dev \
-            libdbus-1-dev \
-            libibus-1.0-dev \
-            libudev-dev \
-            libthai-dev \
-            libusb-1.0-0-dev
-
-      - name: Setup Ninja
-        if: matrix.emscripten
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y ninja-build
-
-      - name: Install Emscripten SDK
-        if: matrix.emscripten
-        run: |
-          ./.tools/emsdk/emsdk install latest
-          ./.tools/emsdk/emsdk activate latest
-
-      - name: Configure
-        run: cmake --preset ${{ matrix.preset }} -DENGINE_WINDOW_BACKEND=SDL3
-
-      - name: Build
-        run: cmake --build --preset ${{ matrix.preset }} --parallel
-
-      - name: Install
-        run: cmake --install build/${{ matrix.preset }} --config ${{ matrix.config }}
-
-
-  build-glfw:
-    name: Build GLFW (${{ matrix.preset }})
-
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - os: ubuntu-latest
-            preset: linux-debug
-            config: Debug
-
-          - os: ubuntu-latest
-            preset: linux-release
-            config: Release
-
-          - os: windows-latest
-            preset: windows-debug
-            config: Debug
-
-          - os: windows-latest
-            preset: windows-release
-            config: Release
-
-          - os: macos-latest
-            preset: macos-debug
-            config: Debug
-
-          - os: macos-latest
-            preset: macos-release
-            config: Release
-
-    runs-on: ${{ matrix.os }}
-
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-        with:
-          submodules: recursive
-
-      - name: Setup CMake
-        uses: jwlawson/actions-setup-cmake@v2
-        with:
-          cmake-version: '4.2.3'
-
-      - name: Install SDL3 dependencies
-        if: matrix.os == 'ubuntu-latest' && !matrix.emscripten
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends \
-            pkg-config \
-            libwayland-dev \
-            libxkbcommon-dev \
-            libxinerama-dev \
-            xorg-dev
-
-      - name: Setup Ninja
-        if: matrix.emscripten
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y ninja-build
-
-      - name: Install Emscripten SDK
-        if: matrix.emscripten
-        run: |
-          ./.tools/emsdk/emsdk install latest
-          ./.tools/emsdk/emsdk activate latest
-
-      - name: Configure
-        run: cmake --preset ${{ matrix.preset }} -DENGINE_WINDOW_BACKEND=GLFW
-
-      - name: Build
-        run: cmake --build --preset ${{ matrix.preset }} --parallel
-
-      - name: Install
-        run: cmake --install build/${{ matrix.preset }} --config ${{ matrix.config }}
+          window_backend: SDL3
+          graphics_backend: WEBGL
+          preset: ${{ matrix.preset }}
+          config: ${{ matrix.config }}
+          emscripten: 'true'
