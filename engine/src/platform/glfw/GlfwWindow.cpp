@@ -41,6 +41,7 @@ namespace platform {
 		glfwSetWindowCloseCallback(_window, windowCloseCallback);
 		glfwSetWindowSizeCallback(_window, windowSizeCallback);
 		glfwSetFramebufferSizeCallback(_window, windowFrameBufferSizeCallback);
+		glfwSetWindowFocusCallback(_window, windowFocusCallback);
 	}
 
 	void GlfwWindow::input() {
@@ -72,7 +73,7 @@ namespace platform {
 		self->_eventCallback(event::WindowClosedEvent{});
 	}
 
-	void GlfwWindow::windowSizeCallback(GLFWwindow *window, int width, int height) {
+	void GlfwWindow::windowSizeCallback(GLFWwindow *window, const int width, const int height) {
 		const auto* self = static_cast<GlfwWindow*>(glfwGetWindowUserPointer(window));
 
 		if (!self) {
@@ -85,7 +86,7 @@ namespace platform {
 		});
 	}
 
-	void GlfwWindow::windowFrameBufferSizeCallback(GLFWwindow *window, int width, int height) {
+	void GlfwWindow::windowFrameBufferSizeCallback(GLFWwindow *window, const int width, const int height) {
 		const auto* self = static_cast<GlfwWindow*>(glfwGetWindowUserPointer(window));
 
 		if (!self) {
@@ -98,7 +99,7 @@ namespace platform {
 		});
 	}
 
-	void GlfwWindow::windowFocusCallback(GLFWwindow *window, int focused) {
+	void GlfwWindow::windowFocusCallback(GLFWwindow *window, const int focused) {
 		const auto* self = static_cast<GlfwWindow*>(glfwGetWindowUserPointer(window));
 
 		if (!self) {
@@ -113,7 +114,7 @@ namespace platform {
 		self->_eventCallback(event::WindowFocusedEvent{});
 	}
 
-	void GlfwWindow::keyboardButtonCallback(GLFWwindow *window, int key, int scancode, int action, int mods) {
+	void GlfwWindow::keyboardButtonCallback(GLFWwindow *window, const int key, int scancode, const int action, int mods) {
 		const auto* self = static_cast<GlfwWindow*>(glfwGetWindowUserPointer(window));
 
 		if (!self) {
@@ -138,20 +139,20 @@ namespace platform {
 		}
 	}
 
-	void GlfwWindow::mousePositionCallback(GLFWwindow *window, double xpos, double ypos) {
-		auto* self = static_cast<GlfwWindow*>(glfwGetWindowUserPointer(window));
+	void GlfwWindow::mousePositionCallback(GLFWwindow *window, const double xPos, const double yPos) {
+		const auto* self = static_cast<GlfwWindow*>(glfwGetWindowUserPointer(window));
 
 		if (!self) {
 			return;
 		}
 
 		self->_eventCallback(event::MouseMovedEvent{
-			.x = static_cast<float>(xpos),
-			.y = static_cast<float>(ypos)
+			.x = static_cast<float>(xPos),
+			.y = static_cast<float>(yPos)
 		});
 	}
 
-	void GlfwWindow::mouseButtonCallback(GLFWwindow *window, int button, int action, int mods) {
+	void GlfwWindow::mouseButtonCallback(GLFWwindow *window, const int button, const int action, int mods) {
 		const auto* self = static_cast<GlfwWindow*>(glfwGetWindowUserPointer(window));
 
 		if (!self) {
@@ -175,7 +176,7 @@ namespace platform {
 		}
 	}
 
-	void GlfwWindow::mouseScrollCallback(GLFWwindow *window, double xoffset, double yoffset) {
+	void GlfwWindow::mouseScrollCallback(GLFWwindow *window, const double xOffset, const double yOffset) {
 		const auto* self = static_cast<GlfwWindow*>(glfwGetWindowUserPointer(window));
 
 		if (!self) {
@@ -183,12 +184,12 @@ namespace platform {
 		}
 
 		self->_eventCallback(event::MouseScrolledEvent {
-			.xOffset = static_cast<float>(xoffset),
-			.yOffset = static_cast<float>(yoffset)
+			.xOffset = static_cast<float>(xOffset),
+			.yOffset = static_cast<float>(yOffset)
 		});
 	}
 
-	input::KeyboardButton GlfwWindow::toEngineKeyboard(int key) {
+	input::KeyboardButton GlfwWindow::toEngineKeyboard(const int key) {
 		switch (key) {
 			case GLFW_KEY_A: return input::KeyboardButton::A;
 			case GLFW_KEY_B: return input::KeyboardButton::B;
@@ -322,7 +323,7 @@ namespace platform {
 		}
 	}
 
-	input::MouseButton GlfwWindow::toEngineMouse(int key) {
+	input::MouseButton GlfwWindow::toEngineMouse(const int key) {
 		switch (key) {
 			case GLFW_MOUSE_BUTTON_LEFT: return input::MouseButton::Left;
 			case GLFW_MOUSE_BUTTON_RIGHT: return input::MouseButton::Right;

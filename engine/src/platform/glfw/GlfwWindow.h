@@ -13,10 +13,6 @@ namespace platform {
 	class GlfwWindow final : public engine::Window {
 	private:
 		GLFWwindow *_window;
-		event::MouseMovedEvent _lastMouseMovedEvent{
-			.x = 0,
-			.y = 0
-		};
 
 	public:
 		explicit GlfwWindow(const engine::WindowDesc &desc);
@@ -41,16 +37,14 @@ namespace platform {
 
 		static void keyboardButtonCallback(GLFWwindow* window, int key, int scancode, int action, int mods);
 
-		static void mousePositionCallback(GLFWwindow* window, double xpos, double ypos);
+		static void mousePositionCallback(GLFWwindow* window, double xPos, double yPos);
 
 		static void mouseButtonCallback(GLFWwindow* window, int button, int action, int mods);
 
-		static void mouseScrollCallback(GLFWwindow* window, double xoffset, double yoffset);
+		static void mouseScrollCallback(GLFWwindow* window, double xOffset, double yOffset);
 
 		static input::KeyboardButton toEngineKeyboard(int key);
 
 		static input::MouseButton toEngineMouse(int key);
-
-		// static input::MouseButton toEngineMouse(std::uint8_t button);
 	};
 }

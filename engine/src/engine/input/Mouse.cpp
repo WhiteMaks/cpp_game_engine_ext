@@ -43,6 +43,11 @@ namespace input {
 			.x = _delta.x + (x - _prevPosition.x),
 			.y = _delta.y + (y - _prevPosition.y)
 		};
+
+		_prevPosition = {
+			.x = x,
+			.y = y
+		};
 	}
 
 	void Mouse::onScrolled(const float x, const float y) {

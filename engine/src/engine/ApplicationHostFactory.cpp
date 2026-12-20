@@ -18,13 +18,13 @@
 
 namespace engine {
 	std::unique_ptr<ApplicationHost> ApplicationHostFactory::create(Application &application) {
-#if defined(__EMSCRIPTEN__)
+#ifdef ENGINE_APPLICATION_WEB
 		return std::make_unique<platform::WebApplicationHost>(application);
-#elif defined(__ANDROID__)
+#elif ENGINE_APPLICATION_ANDROID
 		return std::make_unique<platform::AndroidApplicationHost>(application);
-#elif defined(__APPLE__) && TARGET_OS_IPHONE
+#elif ENGINE_APPLICATION_IOS
 		return std::make_unique<platform::IOSApplicationHost>(application);
-#elif defined(_WIN32) || defined(__linux__) || (defined(__APPLE__) && TARGET_OS_OSX)
+#elif ENGINE_APPLICATION_DESKTOP
 		return std::make_unique<platform::DesktopApplicationHost>(application);
 #endif
 	}
