@@ -88,6 +88,35 @@ jobs:
           preset: ${{ matrix.preset }}
           config: ${{ matrix.config }}
 
+  build-sdl3-webgl:
+    name: SDL3 · WebGL (${{ matrix.preset }})
+    needs:
+      - build-sdl3-opengl
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            preset: web-debug
+            config: Debug
+
+          - os: ubuntu-latest
+            preset: web-release
+            config: Release
+
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+      - uses: ./.github/actions/engine-build
+        with:
+          window_backend: SDL3
+          graphics_backend: WEBGL
+          preset: ${{ matrix.preset }}
+          config: ${{ matrix.config }}
+          emscripten: 'true'
+
   build-sdl3-vulkan:
     name: SDL3 · Vulkan (${{ matrix.preset }})
     needs:
@@ -263,32 +292,3 @@ jobs:
           graphics_backend: METAL
           preset: ${{ matrix.preset }}
           config: ${{ matrix.config }}
-
-  build-sdl3-webgl:
-    name: SDL3 · WebGL (${{ matrix.preset }})
-    needs:
-      - build-sdl3-metal
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - os: ubuntu-latest
-            preset: web-debug
-            config: Debug
-
-          - os: ubuntu-latest
-            preset: web-release
-            config: Release
-
-    runs-on: ${{ matrix.os }}
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          submodules: recursive
-      - uses: ./.github/actions/engine-build
-        with:
-          window_backend: SDL3
-          graphics_backend: WEBGL
-          preset: ${{ matrix.preset }}
-          config: ${{ matrix.config }}
-          emscripten: 'true'
