@@ -13,7 +13,7 @@ set(ENGINE_PLATFORM "LINUX" CACHE STRING
 )
 
 set(ENGINE_GRAPHICS_BACKEND "OPENGL" CACHE STRING
-		"Graphics backend (OPENGL, WEBGL, VULCAN, DIRECTX11, DIRECTX12, METAL)"
+		"Graphics backend (OPENGL, WEBGL, VULKAN, DIRECTX11, DIRECTX12, METAL)"
 )
 
 set_property(CACHE ENGINE_WINDOW_BACKEND PROPERTY STRINGS
@@ -39,7 +39,7 @@ set_property(CACHE ENGINE_PLATFORM PROPERTY STRINGS
 set_property(CACHE ENGINE_GRAPHICS_BACKEND PROPERTY STRINGS
 		OPENGL
 		WEBGL
-		VULCAN
+		VULKAN
 		DIRECTX11
 		DIRECTX12
 		METAL
@@ -63,6 +63,9 @@ set(ENGINE_PUBLIC_INCLUDES
 		includes/engine/event/KeyboardEvent.h
 		includes/engine/event/MouseEvent.h
 		includes/engine/event/WindowEvent.h
+
+		includes/engine/graphics/GraphicsAPI.h
+		includes/engine/graphics/GraphicsSurface.h
 )
 
 set(ENGINE_PRIVATE_INCLUDES
@@ -87,6 +90,8 @@ set(ENGINE_PRIVATE_SOURCES
 		src/engine/event/KeyboardEvent.cpp
 		src/engine/event/MouseEvent.cpp
 		src/engine/event/WindowEvent.cpp
+
+		src/engine/graphics/GraphicsAPI.cpp
 )
 
 set(ENGINE_PRIVATE_PLATFORM_INCLUDES "")
@@ -187,6 +192,32 @@ elseif(ENGINE_PLATFORM STREQUAL "MACOS")
 elseif(ENGINE_PLATFORM STREQUAL "BROWSER")
 	target_compile_definitions(${ENGINE_PROJECT_NAME} PRIVATE
 			ENGINE_PLATFORM_BROWSER
+	)
+endif()
+
+if(ENGINE_GRAPHICS_BACKEND STREQUAL "OPENGL")
+	target_compile_definitions(${ENGINE_PROJECT_NAME} PRIVATE
+			ENGINE_GRAPHICS_BACKEND_OPENGL
+	)
+elseif(ENGINE_GRAPHICS_BACKEND STREQUAL "WEBGL")
+	target_compile_definitions(${ENGINE_PROJECT_NAME} PRIVATE
+			ENGINE_GRAPHICS_BACKEND_WEBGL
+	)
+elseif(ENGINE_GRAPHICS_BACKEND STREQUAL "VULKAN")
+	target_compile_definitions(${ENGINE_PROJECT_NAME} PRIVATE
+			ENGINE_GRAPHICS_BACKEND_VULKAN
+	)
+elseif(ENGINE_GRAPHICS_BACKEND STREQUAL "DIRECTX11")
+	target_compile_definitions(${ENGINE_PROJECT_NAME} PRIVATE
+			ENGINE_GRAPHICS_BACKEND_DIRECTX11
+	)
+elseif(ENGINE_GRAPHICS_BACKEND STREQUAL "DIRECTX12")
+	target_compile_definitions(${ENGINE_PROJECT_NAME} PRIVATE
+			ENGINE_GRAPHICS_BACKEND_DIRECTX12
+	)
+elseif(ENGINE_GRAPHICS_BACKEND STREQUAL "METAL")
+	target_compile_definitions(${ENGINE_PROJECT_NAME} PRIVATE
+			ENGINE_GRAPHICS_BACKEND_METAL
 	)
 endif()
 

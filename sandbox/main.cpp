@@ -55,11 +55,14 @@ namespace {
 
 
 int main() {
-	engine::WindowDesc window_desc = {
+	const engine::WindowDesc window_desc = {
 		.title = "First window",
 		.size = {
 			.width = 1280,
 			.height = 720
+		},
+		.hints = {
+			.api = graphics::getDefaultGraphicsAPI()
 		}
 	};
 

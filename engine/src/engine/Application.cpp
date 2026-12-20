@@ -89,6 +89,7 @@ namespace engine
 	}
 
 	void Application::onEvent(const event::WindowFramebufferResizedEvent &event) {
+		_window->setFramebufferSize(event.width, event.height);
 	}
 
 	void Application::onEvent(const event::WindowFocusedEvent &event) {

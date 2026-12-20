@@ -7,7 +7,7 @@
 #include <utility>
 
 namespace engine {
-	Window::Window(WindowDesc desc) : _desc(std::move(desc)) {
+	Window::Window(WindowDesc desc) : _desc(std::move(desc)), _surfaceDesc() {
 	}
 
 	void Window::init() {
@@ -21,5 +21,14 @@ namespace engine {
 
 	void Window::setEventCallback(EventCallback callback) {
 		_eventCallback = std::move(callback);
+	}
+
+	void Window::setFramebufferSize(const std::uint32_t width, const std::uint32_t height) {
+		_surfaceDesc.framebufferWidth = width;
+		_surfaceDesc.framebufferHeight = height;
+	}
+
+	graphics::NativeSurfaceDesc Window::getNativeSurfaceDesc() const {
+		return _surfaceDesc;
 	}
 }

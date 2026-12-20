@@ -15,6 +15,35 @@ namespace platform {
 		SDL_SetHint(SDL_HINT_VIDEO_DRIVER, "x11");
 #endif
 
+		SDL_WindowFlags flags = SDL_WINDOW_RESIZABLE;
+
+		switch (_desc.hints.api) {
+			case graphics::VULKAN:
+				flags = flags | SDL_WINDOW_VULKAN;
+				break;
+
+			case graphics::WEBGL:
+				flags = flags | SDL_WINDOW_OPENGL;
+				SDL_GL_SetAttribute(SDL_GL_CONTEXT_MAJOR_VERSION, 3);
+				SDL_GL_SetAttribute(SDL_GL_CONTEXT_MINOR_VERSION, 0);
+				SDL_GL_SetAttribute(SDL_GL_CONTEXT_PROFILE_MASK, SDL_GL_CONTEXT_PROFILE_ES);
+				break;
+
+			case graphics::OPENGL:
+				flags = flags | SDL_WINDOW_OPENGL;
+				SDL_GL_SetAttribute(SDL_GL_CONTEXT_MAJOR_VERSION, 4);
+				SDL_GL_SetAttribute(SDL_GL_CONTEXT_MINOR_VERSION, 6);
+				SDL_GL_SetAttribute(SDL_GL_CONTEXT_PROFILE_MASK, SDL_GL_CONTEXT_PROFILE_CORE);
+				break;
+
+			case graphics::METAL:
+				flags = flags | SDL_WINDOW_METAL;
+				break;
+
+			default:
+				throw std::runtime_error("Unknown graphics API");
+		}
+
 		if (!SDL_Init(SDL_INIT_VIDEO)) {
 			throw std::runtime_error(SDL_GetError());
 		}
@@ -23,13 +52,18 @@ namespace platform {
 			_desc.title.c_str(),
 			static_cast<int>(_desc.size.width),
 			static_cast<int>(_desc.size.height),
-			SDL_WINDOW_RESIZABLE
+			flags
 		);
 
 		if (!_window) {
 			SDL_QuitSubSystem(SDL_INIT_VIDEO);
 			throw std::runtime_error(SDL_GetError());
 		}
+
+		int framebufferWidth;
+		int framebufferHeight;
+		SDL_GetWindowSizeInPixels(_window, &framebufferWidth, &framebufferHeight);
+		setFramebufferSize(framebufferWidth, framebufferHeight);
 	}
 
 	void Sdl3Window::input() {

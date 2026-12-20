@@ -16,6 +16,26 @@ namespace platform {
 		glfwInitHint(GLFW_PLATFORM, GLFW_PLATFORM_X11);
 #endif
 
+		switch (_desc.hints.api) {
+			case graphics::VULKAN:
+				glfwWindowHint(GLFW_CLIENT_API, GLFW_NO_API);
+				break;
+
+			case graphics::OPENGL:
+				glfwWindowHint(GLFW_CLIENT_API, GLFW_OPENGL_API);
+				glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 4);
+				glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 6);
+				glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
+				break;
+
+			case graphics::METAL:
+				glfwWindowHint(GLFW_CLIENT_API, GLFW_NO_API);
+				break;
+
+			default:
+				throw std::runtime_error("Unknown graphics API");
+		}
+
 		if (!glfwInit()) {
 			throw std::runtime_error(getGlfwError());
 		}
@@ -42,6 +62,11 @@ namespace platform {
 		glfwSetWindowSizeCallback(_window, windowSizeCallback);
 		glfwSetFramebufferSizeCallback(_window, windowFrameBufferSizeCallback);
 		glfwSetWindowFocusCallback(_window, windowFocusCallback);
+
+		int framebufferWidth;
+		int framebufferHeight;
+		glfwGetFramebufferSize(_window, &framebufferWidth, &framebufferHeight);
+		setFramebufferSize(framebufferWidth, framebufferHeight);
 	}
 
 	void GlfwWindow::input() {

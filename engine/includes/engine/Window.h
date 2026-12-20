@@ -6,18 +6,22 @@
 
 #include <functional>
 #include <string>
+#include <cstdint>
 
 #include <engine/event/Event.h>
+#include <engine/graphics/GraphicsSurface.h>
 
 namespace engine {
 	struct WindowSize {
-		unsigned int width;
-		unsigned int height;
+		std::uint32_t width;
+		std::uint32_t height;
 	};
 
 	struct WindowDesc {
 		std::string title;
 		WindowSize size;
+
+		graphics::GraphicsSurfaceHints hints;
 	};
 
 	using EventCallback = std::function<void(const event::Event&)>;
@@ -25,7 +29,9 @@ namespace engine {
 	class Window {
 	protected:
 		const WindowDesc _desc;
+
 		EventCallback _eventCallback;
+		graphics::NativeSurfaceDesc _surfaceDesc;
 
 	public:
 		explicit Window(WindowDesc desc);
@@ -40,5 +46,9 @@ namespace engine {
 		virtual void destroy();
 
 		void setEventCallback(EventCallback callback);
+
+		void setFramebufferSize(std::uint32_t width, std::uint32_t height);
+
+		[[nodiscard]] graphics::NativeSurfaceDesc getNativeSurfaceDesc() const;
 	};
 }
