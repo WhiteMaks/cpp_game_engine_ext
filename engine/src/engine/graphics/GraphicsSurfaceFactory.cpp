@@ -22,7 +22,7 @@ namespace graphics {
 		);
 #elif ENGINE_WINDOW_BACKEND_SDL3
 		return std::make_unique<platform::Sdl3GraphicsSurface>(
-			static_cast<platform::Sdl3Window&>(window)
+			dynamic_cast<platform::Sdl3Window&>(window)
 		);
 #endif
 	}
