@@ -3,6 +3,8 @@
 //
 
 #include <engine/Application.h>
+#include <engine/graphics/GraphicsSurfaceFactory.h>
+#include <engine/graphics/RenderContextFactory.h>
 
 namespace engine
 {
@@ -22,6 +24,10 @@ namespace engine
 
 		_window->init();
 
+		_graphicsSurface = graphics::GraphicsSurfaceFactory::create(*_window);
+		_renderContext = graphics::RenderContextFactory::create();
+		_renderContext->init(*_graphicsSurface);
+
 		onInit();
 	}
 
@@ -38,9 +44,10 @@ namespace engine
 	}
 
 	void Application::destroy() {
-		_window->destroy();
-
 		onDestroy();
+
+		_renderContext->destroy();
+		_window->destroy();
 	}
 
 	void Application::beginFrame() {
@@ -90,6 +97,8 @@ namespace engine
 
 	void Application::onEvent(const event::WindowFramebufferResizedEvent &event) {
 		_window->setFramebufferSize(event.width, event.height);
+
+		_renderContext->onEvent(event);
 	}
 
 	void Application::onEvent(const event::WindowFocusedEvent &event) {

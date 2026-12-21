@@ -66,6 +66,9 @@ set(ENGINE_PUBLIC_INCLUDES
 
 		includes/engine/graphics/GraphicsAPI.h
 		includes/engine/graphics/GraphicsSurface.h
+		includes/engine/graphics/GraphicsSurfaceFactory.h
+		includes/engine/graphics/RenderContext.h
+		includes/engine/graphics/RenderContextFactory.h
 )
 
 set(ENGINE_PRIVATE_INCLUDES
@@ -92,6 +95,9 @@ set(ENGINE_PRIVATE_SOURCES
 		src/engine/event/WindowEvent.cpp
 
 		src/engine/graphics/GraphicsAPI.cpp
+		src/engine/graphics/GraphicsSurfaceFactory.cpp
+		src/engine/graphics/RenderContext.cpp
+		src/engine/graphics/RenderContextFactory.cpp
 )
 
 set(ENGINE_PRIVATE_PLATFORM_INCLUDES "")
@@ -130,16 +136,20 @@ endif()
 if(ENGINE_WINDOW_BACKEND STREQUAL "SDL3")
 	list(APPEND ENGINE_PRIVATE_PLATFORM_INCLUDES
 			src/platform/sdl3/Sdl3Window.h
+			src/platform/sdl3/Sdl3GraphicsSurface.h
 	)
 	list(APPEND ENGINE_PRIVATE_PLATFORM_SOURCES
 			src/platform/sdl3/Sdl3Window.cpp
+			src/platform/sdl3/Sdl3GraphicsSurface.cpp
 	)
 elseif(ENGINE_WINDOW_BACKEND STREQUAL "GLFW")
 	list(APPEND ENGINE_PRIVATE_PLATFORM_INCLUDES
 			src/platform/glfw/GlfwWindow.h
+			src/platform/glfw/GlfwGraphicsSurface.h
 	)
 	list(APPEND ENGINE_PRIVATE_PLATFORM_SOURCES
 			src/platform/glfw/GlfwWindow.cpp
+			src/platform/glfw/GlfwGraphicsSurface.cpp
 	)
 endif()
 

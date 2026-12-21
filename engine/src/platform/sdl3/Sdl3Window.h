@@ -23,6 +23,8 @@ namespace platform {
 
 		void destroy() override;
 
+		[[nodiscard]] SDL_Window* getSdl3Window() const noexcept;
+
 	private:
 		static input::KeyboardButton toEngineKeyboard(SDL_Scancode key);
 

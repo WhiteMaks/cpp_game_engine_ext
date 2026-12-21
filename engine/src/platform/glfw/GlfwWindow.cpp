@@ -82,6 +82,10 @@ namespace platform {
 		glfwTerminate();
 	}
 
+	GLFWwindow* GlfwWindow::getGlfwWindow() const noexcept {
+		return _window;
+	}
+
 	const char* GlfwWindow::getGlfwError() {
 		const char* description;
 		glfwGetError(&description);

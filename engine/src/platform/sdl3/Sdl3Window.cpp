@@ -163,6 +163,10 @@ namespace platform {
 		SDL_QuitSubSystem(SDL_INIT_VIDEO);
 	}
 
+	SDL_Window* Sdl3Window::getSdl3Window() const noexcept {
+		return _window;
+	}
+
 	input::KeyboardButton Sdl3Window::toEngineKeyboard(SDL_Scancode key) {
 		switch (key) {
 			case SDL_SCANCODE_A: return input::KeyboardButton::A;

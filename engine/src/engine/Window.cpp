@@ -28,6 +28,10 @@ namespace engine {
 		_surfaceDesc.framebufferHeight = height;
 	}
 
+	const WindowDesc& Window::getDesc() const noexcept {
+		return _desc;
+	}
+
 	graphics::NativeSurfaceDesc Window::getNativeSurfaceDesc() const {
 		return _surfaceDesc;
 	}

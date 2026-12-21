@@ -49,6 +49,8 @@ namespace engine {
 
 		void setFramebufferSize(std::uint32_t width, std::uint32_t height);
 
+		[[nodiscard]] const WindowDesc& getDesc() const noexcept;
+
 		[[nodiscard]] graphics::NativeSurfaceDesc getNativeSurfaceDesc() const;
 	};
 }

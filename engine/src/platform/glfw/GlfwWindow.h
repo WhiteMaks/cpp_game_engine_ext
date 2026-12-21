@@ -24,6 +24,8 @@ namespace platform {
 
 		void destroy() override;
 
+		[[nodiscard]] GLFWwindow* getGlfwWindow() const noexcept;
+
 	private:
 		static const char* getGlfwError();
 

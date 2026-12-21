@@ -8,11 +8,16 @@
 
 #include <engine/Window.h>
 #include <engine/input/InputSystem.h>
+#include <engine/graphics/RenderContext.h>
+#include <engine/graphics/GraphicsSurface.h>
 
 namespace engine {
 	class Application {
 	private:
 		const std::unique_ptr<Window> _window;
+
+		std::unique_ptr<graphics::GraphicsSurface> _graphicsSurface;
+		std::unique_ptr<graphics::RenderContext> _renderContext;
 
 		input::InputSystem _inputSystem;
 
