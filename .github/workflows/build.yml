@@ -90,8 +90,6 @@ jobs:
 
   build-sdl3-webgl:
     name: SDL3 · WebGL (${{ matrix.preset }})
-    needs:
-      - build-sdl3-opengl
     strategy:
       fail-fast: false
       matrix:
@@ -119,8 +117,6 @@ jobs:
 
   build-sdl3-vulkan:
     name: SDL3 · Vulkan (${{ matrix.preset }})
-    needs:
-      - build-sdl3-webgl
     strategy:
       fail-fast: false
       matrix:
@@ -163,8 +159,6 @@ jobs:
 
   build-glfw-vulkan:
     name: GLFW · Vulkan (${{ matrix.preset }})
-    needs:
-      - build-glfw-opengl
     strategy:
       fail-fast: false
       matrix:
@@ -207,8 +201,6 @@ jobs:
 
   build-sdl3-metal:
     name: SDL3 · Metal (${{ matrix.preset }})
-    needs:
-      - build-sdl3-vulkan
     strategy:
       fail-fast: false
       matrix:
@@ -251,8 +243,6 @@ jobs:
 
   build-glfw-metal:
     name: GLFW · Metal (${{ matrix.preset }})
-    needs:
-      - build-glfw-vulkan
     strategy:
       fail-fast: false
       matrix:
