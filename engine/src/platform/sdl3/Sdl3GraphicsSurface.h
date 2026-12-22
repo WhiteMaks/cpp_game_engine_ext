@@ -21,6 +21,8 @@ namespace platform {
 	public:
 		explicit Sdl3GraphicsSurface(Sdl3Window& window);
 
+		void init() override;
+
 		[[nodiscard]] graphics::NativeSurfaceDesc desc() const override;
 
 		[[nodiscard]] const graphics::GraphicsSurfaceHints& hints() const override;
@@ -30,7 +32,5 @@ namespace platform {
 		void setFramebufferSize(std::uint32_t width, std::uint32_t height) override;
 
 		[[nodiscard]] SDL_Window* sdlWindow() const noexcept;
-
-		static void fillNativeBindings(SDL_Window* window, graphics::NativeSurfaceDesc& desc);
 	};
 }

@@ -4,16 +4,20 @@
 
 #pragma once
 
+#include <memory>
+
+#include <engine/Window.h>
 #include <engine/event/WindowEvent.h>
 #include <engine/graphics/GraphicsSurface.h>
+
 
 namespace graphics {
 	class RenderContext {
 	private:
-		GraphicsSurface* _surface = nullptr;
+		std::unique_ptr<GraphicsSurface> _surface;
 
 	public:
-		void init(GraphicsSurface& surface);
+		void init(engine::Window& window);
 
 		void destroy();
 

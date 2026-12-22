@@ -3,10 +3,12 @@
 //
 
 #include <engine/graphics/RenderContext.h>
+#include <engine/graphics/GraphicsSurfaceFactory.h>
 
 namespace graphics {
-	void RenderContext::init(GraphicsSurface& surface) {
-		_surface = &surface;
+	void RenderContext::init(engine::Window& window) {
+		_surface = GraphicsSurfaceFactory::create(window);
+		_surface->init();
 	}
 
 	void RenderContext::destroy() {

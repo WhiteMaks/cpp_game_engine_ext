@@ -57,6 +57,8 @@ namespace graphics {
 	public:
 		virtual ~GraphicsSurface() = default;
 
+		virtual void init() = 0;
+
 		[[nodiscard]] virtual NativeSurfaceDesc desc() const = 0;
 
 		[[nodiscard]] virtual const GraphicsSurfaceHints& hints() const = 0;

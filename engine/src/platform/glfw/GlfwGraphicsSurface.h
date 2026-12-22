@@ -21,6 +21,8 @@ namespace platform {
 	public:
 		explicit GlfwGraphicsSurface(GlfwWindow& window);
 
+		void init() override;
+
 		[[nodiscard]] graphics::NativeSurfaceDesc desc() const override;
 
 		[[nodiscard]] const graphics::GraphicsSurfaceHints& hints() const override;
@@ -30,7 +32,5 @@ namespace platform {
 		void setFramebufferSize(std::uint32_t width, std::uint32_t height) override;
 
 		[[nodiscard]] GLFWwindow* glfwWindow() const noexcept;
-
-		static void fillNativeBindings(GLFWwindow* window, graphics::NativeSurfaceDesc& desc);
 	};
 }

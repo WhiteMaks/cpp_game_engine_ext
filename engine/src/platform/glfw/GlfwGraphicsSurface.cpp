@@ -16,14 +16,34 @@
 #include <GLFW/glfw3native.h>
 
 namespace platform {
-	GlfwGraphicsSurface::GlfwGraphicsSurface(GlfwWindow& window) : _window(window), _glfwWindow(nullptr), _hints(window.getDesc().hints) {
-		_glfwWindow = window.getGlfwWindow();
+	GlfwGraphicsSurface::GlfwGraphicsSurface(GlfwWindow& window) : _window(window), _glfwWindow(window.getGlfwWindow()), _hints(window.getDesc().hints) {
+	}
 
-		const graphics::NativeSurfaceDesc windowDesc = window.getNativeSurfaceDesc();
+	void GlfwGraphicsSurface::init() {
+		const graphics::NativeSurfaceDesc windowDesc = _window.getNativeSurfaceDesc();
+
 		_desc.framebufferWidth = windowDesc.framebufferWidth;
 		_desc.framebufferHeight = windowDesc.framebufferHeight;
+		_desc.bindings = std::monostate{};
+		_desc.windowSystem = graphics::NativeWindowSystem::Unknown;
 
-		fillNativeBindings(_glfwWindow, _desc);
+#if defined(ENGINE_PLATFORM_WINDOWS)
+		_desc.windowSystem = graphics::NativeWindowSystem::Win32;
+		_desc.bindings = graphics::Win32NativeHandles{
+			.hwnd = glfwGetWin32Window(window),
+		};
+#elif defined(ENGINE_PLATFORM_LINUX)
+		_desc.windowSystem = graphics::NativeWindowSystem::X11;
+		_desc.bindings = graphics::X11NativeHandles{
+			.display = glfwGetX11Display(),
+			.window = static_cast<std::uint64_t>(glfwGetX11Window(_glfwWindow)),
+		};
+#elif defined(ENGINE_PLATFORM_MACOS)
+		_desc.windowSystem = graphics::NativeWindowSystem::Cocoa;
+		_desc.bindings = graphics::CocoaNativeHandles{
+			.window = glfwGetCocoaWindow(window),
+		};
+#endif
 	}
 
 	graphics::NativeSurfaceDesc GlfwGraphicsSurface::desc() const {
@@ -45,28 +65,5 @@ namespace platform {
 
 	GLFWwindow* GlfwGraphicsSurface::glfwWindow() const noexcept {
 		return _glfwWindow;
-	}
-
-	void GlfwGraphicsSurface::fillNativeBindings(GLFWwindow *window, graphics::NativeSurfaceDesc &desc) {
-		desc.bindings = std::monostate{};
-		desc.windowSystem = graphics::NativeWindowSystem::Unknown;
-
-#if defined(ENGINE_PLATFORM_WINDOWS)
-		desc.windowSystem = graphics::NativeWindowSystem::Win32;
-		desc.bindings = graphics::Win32NativeHandles{
-			.hwnd = glfwGetWin32Window(window),
-		};
-#elif defined(ENGINE_PLATFORM_LINUX)
-		desc.windowSystem = graphics::NativeWindowSystem::X11;
-		desc.bindings = graphics::X11NativeHandles{
-			.display = glfwGetX11Display(),
-			.window = static_cast<std::uint64_t>(glfwGetX11Window(window)),
-		};
-#elif defined(ENGINE_PLATFORM_MACOS)
-		desc.windowSystem = graphics::NativeWindowSystem::Cocoa;
-		desc.bindings = graphics::CocoaNativeHandles{
-			.window = glfwGetCocoaWindow(window),
-		};
-#endif
 	}
 }

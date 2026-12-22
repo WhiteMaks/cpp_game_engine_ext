@@ -24,9 +24,8 @@ namespace engine
 
 		_window->init();
 
-		_graphicsSurface = graphics::GraphicsSurfaceFactory::create(*_window);
 		_renderContext = graphics::RenderContextFactory::create();
-		_renderContext->init(*_graphicsSurface);
+		_renderContext->init(*_window);
 
 		onInit();
 	}
